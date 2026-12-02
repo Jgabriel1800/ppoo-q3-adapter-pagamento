@@ -9,3 +9,31 @@ fornecedor (PayPal) só aceita objetos `PPay`. Não podemos alterar as ~100 clas
 **Padrão:** Adapter.
 
 Os arquivos `MPay.java`, `MpayImpl.java` e `PPay.java` vieram do `pagamento.zip` e **não foram alterados**.
+
+## Como executar
+
+```bash
+javac -d out src/*.java
+java -cp out TestePagamento
+```
+
+## Estrutura (papéis do padrão Adapter)
+
+| Papel | Classe |
+|---|---|
+| **Target** (interface esperada) | `PPay` |
+| **Adaptee** (classe existente) | `MPay` / `MpayImpl` |
+| **Adapter** | `MPayToPPayAdapter` — implementa `PPay` e delega para um `MPay` |
+| **Client** | `TestePagamento.testPPay(PPay)` |
+
+## Mapeamento dos métodos
+
+| PPay | MPay |
+|---|---|
+| `getCustCardNo()` | `getCreditCardNo()` |
+| `getCardOwnerName()` | `getCustomerName()` |
+| `getCardExpMonthDate()` | `getCardExpMonth()` + "/" + `getCardExpYear()` |
+| `getCVVNo()` (`Integer`) | `getCardCVVNo()` (`Short`) |
+| `getTotalAmount()` | `getAmount()` |
+
+A evolução completa está no histórico de commits. O uso de IA está documentado em [IA.md](IA.md).
