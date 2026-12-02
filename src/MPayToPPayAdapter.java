@@ -27,15 +27,23 @@ public class MPayToPPayAdapter implements PPay {
     }
 
     // PPay guarda mês e ano juntos; MPay guarda separados -> "MM/AAAA"
+    // AJUSTE: se mês/ano não foram informados, a versão da IA devolvia o
+    // texto "null/null". Devolver null deixa claro que o dado não existe.
     @Override
     public String getCardExpMonthDate() {
+        if (mpay.getCardExpMonth() == null || mpay.getCardExpYear() == null) {
+            return null;
+        }
         return mpay.getCardExpMonth() + "/" + mpay.getCardExpYear();
     }
 
     // PPay usa Integer; MPay usa Short
+    // AJUSTE: Integer.valueOf(short) faz unboxing do Short; se o CVV não foi
+    // preenchido (null), a versão da IA lançava NullPointerException.
     @Override
     public Integer getCVVNo() {
-        return Integer.valueOf(mpay.getCardCVVNo());
+        Short cvv = mpay.getCardCVVNo();
+        return cvv == null ? null : cvv.intValue();
     }
 
     @Override
@@ -55,14 +63,20 @@ public class MPayToPPayAdapter implements PPay {
 
     @Override
     public void setCardExpMonthDate(String cardExpMonthDate) {
-        String[] partes = cardExpMonthDate.split("/");
-        mpay.setCardExpMonth(partes[0]);
-        mpay.setCardExpYear(partes[1]);
+        // AJUSTE: valida o formato antes de separar; com "092028" a versão
+        // da IA quebrava com ArrayIndexOutOfBoundsException sem explicar.
+        String[] partes = cardExpMonthDate == null ? new String[0] : cardExpMonthDate.split("/");
+        if (partes.length != 2) {
+            throw new IllegalArgumentException("Validade deve estar no formato MM/AAAA: " + cardExpMonthDate);
+        }
+        mpay.setCardExpMonth(partes[0].trim());
+        mpay.setCardExpYear(partes[1].trim());
     }
 
     @Override
     public void setCVVNo(Integer cVVNo) {
-        mpay.setCardCVVNo(cVVNo.shortValue());
+        // AJUSTE: mesmo problema de null (unboxing) no sentido contrário
+        mpay.setCardCVVNo(cVVNo == null ? null : cVVNo.shortValue());
     }
 
     @Override

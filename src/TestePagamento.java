@@ -16,7 +16,23 @@ public class TestePagamento {
 
         // O adapter faz o MPay ser aceito onde se espera um PPay
         PPay ppay = new MPayToPPayAdapter(mpay);
+        System.out.println("=== Pagamento lido via PPay ===");
         testPPay(ppay);
+
+        // O adapter funciona nos dois sentidos: alterar via PPay altera o MPay
+        ppay.setCardExpMonthDate("12/2030");
+        ppay.setTotalAmount(300.00);
+        System.out.println("\n=== MPay após alterações feitas via PPay ===");
+        System.out.println(mpay.getCardExpMonth() + " / " + mpay.getCardExpYear());
+        System.out.println(mpay.getAmount());
+
+        // Pagamento incompleto: antes quebrava com NullPointerException
+        System.out.println("\n=== MPay sem CVV e sem validade ===");
+        MPay incompleto = new MpayImpl();
+        incompleto.setCustomerName("David");
+        incompleto.setCreditCardNo("5500000000000004");
+        incompleto.setAmount(10.0);
+        testPPay(new MPayToPPayAdapter(incompleto));
     }
 
     // Método de teste exigido no enunciado
