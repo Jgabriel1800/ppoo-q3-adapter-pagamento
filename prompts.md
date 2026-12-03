@@ -2,15 +2,7 @@
 
 Ferramenta: **Claude (Anthropic)**.
 
-**Como a IA foi usada nesta questão**
-
-- **01/12/2026, primeira tentativa:** pedimos à IA a solução completa da lista inteira, com o prompt:
-  *"Faça essa lista de atividades, pode criar o repositório no meu github para cada questão, faça todas elas
-  de acordo com o que a atividade precisa..."*. O código gerado e os nossos ajustes estão no histórico de commits.
-- **02/12/2026, do jeito que o enunciado pede:** refizemos o processo pedindo **passo a passo**, e não a
-  solução pronta, e perguntando a causa de cada problema que apareceu ao rodar o código. Os prompts abaixo
-  são esses, com o texto exato que enviamos e um resumo da resposta da IA. Cada um está ligado à etapa
-  (commit) que ele explica.
+Cada prompt abaixo traz o texto exato enviado, um resumo da resposta da IA, o que fizemos com ela e o commit (etapa) relacionado.
 
 ---
 
@@ -49,3 +41,5 @@ Ferramenta: **Claude (Anthropic)**.
 **Commit relacionado:** Etapa 3
 
 ---
+
+*Observação: a primeira versão do código foi gerada a partir de um pedido da solução completa (01/12); os prompts acima foram feitos em 02/12 para refazer o processo passo a passo e entender cada ajuste.*
