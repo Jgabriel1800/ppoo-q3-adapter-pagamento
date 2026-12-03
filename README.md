@@ -36,4 +36,4 @@ java -cp out TestePagamento
 | `getCVVNo()` (`Integer`) | `getCardCVVNo()` (`Short`) |
 | `getTotalAmount()` | `getAmount()` |
 
-A evolução completa está no histórico de commits. O uso de IA está documentado em [IA.md](IA.md).
+A evolução completa está no histórico de commits. Os prompts usados com a IA estão em [prompts.md](prompts.md).
